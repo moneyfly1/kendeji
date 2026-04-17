@@ -1,0 +1,550 @@
+{
+  "数据库": "SQLite (轻量级，适合机场面板)",
+  "表结构": {
+    "users": {
+      "description": "用户表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "unique": true,
+          "not_null": true
+        },
+        {
+          "name": "password",
+          "type": "VARCHAR(255)",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)"
+        },
+        {
+          "name": "avatar",
+          "type": "VARCHAR(500)"
+        },
+        {
+          "name": "balance",
+          "type": "DECIMAL(10,2)",
+          "default": "0.00"
+        },
+        {
+          "name": "commission_rate",
+          "type": "DECIMAL(5,4)",
+          "default": "0.0000"
+        },
+        {
+          "name": "commission_balance",
+          "type": "DECIMAL(10,2)",
+          "default": "0.00"
+        },
+        {
+          "name": "telegram_id",
+          "type": "VARCHAR(100)"
+        },
+        {
+          "name": "invite_code",
+          "type": "VARCHAR(50)",
+          "unique": true
+        },
+        {
+          "name": "invited_by",
+          "type": "INTEGER",
+          "foreign_key": "users(id)"
+        },
+        {
+          "name": "is_admin",
+          "type": "BOOLEAN",
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "default": "'active'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_users_email ON users(email);",
+        "CREATE INDEX idx_users_invite_code ON users(invite_code);",
+        "CREATE INDEX idx_users_status ON users(status);"
+      ]
+    },
+    "plans": {
+      "description": "套餐表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "not_null": true
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "not_null": true
+        },
+        {
+          "name": "cycle",
+          "type": "VARCHAR(20)",
+          "default": "'monthly'"
+        },
+        {
+          "name": "bandwidth",
+          "type": "BIGINT",
+          "comment": "流量限制，单位字节"
+        },
+        {
+          "name": "speed_limit",
+          "type": "BIGINT",
+          "comment": "速度限制，单位bps，-1表示不限速"
+        },
+        {
+          "name": "device_limit",
+          "type": "INTEGER",
+          "default": "-1",
+          "comment": "设备限制，-1表示不限"
+        },
+        {
+          "name": "features",
+          "type": "TEXT",
+          "comment": "JSON格式存储特色功能"
+        },
+        {
+          "name": "sort",
+          "type": "INTEGER",
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "default": "'active'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_plans_status ON plans(status);",
+        "CREATE INDEX idx_plans_sort ON plans(sort);"
+      ]
+    },
+    "user_plans": {
+      "description": "用户套餐订阅表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "foreign_key": "users(id)"
+        },
+        {
+          "name": "plan_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "foreign_key": "plans(id)"
+        },
+        {
+          "name": "total_bandwidth",
+          "type": "BIGINT",
+          "not_null": true
+        },
+        {
+          "name": "used_bandwidth",
+          "type": "BIGINT",
+          "default": "0"
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "expired_at",
+          "type": "TIMESTAMP",
+          "not_null": true
+        },
+        {
+          "name": "reset_day",
+          "type": "INTEGER",
+          "default": "1",
+          "comment": "流量重置日（每月几号）"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "default": "'active'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_user_plans_user_id ON user_plans(user_id);",
+        "CREATE INDEX idx_user_plans_status ON user_plans(status);",
+        "CREATE INDEX idx_user_plans_expired_at ON user_plans(expired_at);"
+      ]
+    },
+    "servers": {
+      "description": "服务器节点表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "not_null": true
+        },
+        {
+          "name": "host",
+          "type": "VARCHAR(255)",
+          "not_null": true
+        },
+        {
+          "name": "port",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR(50)",
+          "not_null": true
+        },
+        {
+          "name": "protocol",
+          "type": "VARCHAR(50)",
+          "default": "'vless'"
+        },
+        {
+          "name": "obfs",
+          "type": "VARCHAR(50)"
+        },
+        {
+          "name": "obfs_param",
+          "type": "VARCHAR(255)"
+        },
+        {
+          "name": "rate",
+          "type": "DECIMAL(5,2)",
+          "default": "1.00",
+          "comment": "流量倍率"
+        },
+        {
+          "name": "group",
+          "type": "VARCHAR(50)",
+          "comment": "节点分组"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR(10)",
+          "comment": "国家代码"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "comment": "城市"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "default": "'online'"
+        },
+        {
+          "name": "sort",
+          "type": "INTEGER",
+          "default": "0"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_servers_group ON servers(group);",
+        "CREATE INDEX idx_servers_status ON servers(status);",
+        "CREATE INDEX idx_servers_sort ON servers(sort);"
+      ]
+    },
+    "traffic_logs": {
+      "description": "流量日志表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "foreign_key": "users(id)"
+        },
+        {
+          "name": "server_id",
+          "type": "INTEGER",
+          "foreign_key": "servers(id)"
+        },
+        {
+          "name": "upload",
+          "type": "BIGINT",
+          "default": "0",
+          "comment": "上传流量（字节）"
+        },
+        {
+          "name": "download",
+          "type": "BIGINT",
+          "default": "0",
+          "comment": "下载流量（字节）"
+        },
+        {
+          "name": "log_time",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_traffic_logs_user_id ON traffic_logs(user_id);",
+        "CREATE INDEX idx_traffic_logs_log_time ON traffic_logs(log_time);"
+      ]
+    },
+    "orders": {
+      "description": "订单表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(50)",
+          "unique": true,
+          "not_null": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "foreign_key": "users(id)"
+        },
+        {
+          "name": "plan_id",
+          "type": "INTEGER",
+          "foreign_key": "plans(id)"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "not_null": true
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(50)"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "default": "'pending'"
+        },
+        {
+          "name": "paid_at",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_orders_order_no ON orders(order_no);",
+        "CREATE INDEX idx_orders_user_id ON orders(user_id);",
+        "CREATE INDEX idx_orders_status ON orders(status);"
+      ]
+    },
+    "system_config": {
+      "description": "系统配置表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "primary_key": true,
+          "auto_increment": true
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR(100)",
+          "unique": true,
+          "not_null": true
+        },
+        {
+          "name": "value",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_system_config_key ON system_config(key);"
+      ]
+    }
+  },
+  "初始化数据": {
+    "system_config": [
+      {
+        "key": "site_name",
+        "value": "肯の机",
+        "description": "网站名称"
+      },
+      {
+        "key": "site_url",
+        "value": "https://kendeji.io",
+        "description": "网站地址"
+      },
+      {
+        "key": "site_logo",
+        "value": "https://foxel.unterner.com/api/fs/public/L2xvY2FsL2tlbmRlamkyY2xlYXJfY29tLnBuZzowOkhCV25MUnFWOUpBUllySXpyV1RMbVRVMVdjSF90T09yWklCN2d6Wktfcnc9/kendeji2clear_com.png",
+        "description": "网站Logo"
+      },
+      {
+        "key": "site_description",
+        "value": "肯の机，不将就",
+        "description": "网站描述"
+      },
+      {
+        "key": "currency",
+        "value": "CNY",
+        "description": "货币"
+      },
+      {
+        "key": "currency_symbol",
+        "value": "￥",
+        "description": "货币符号"
+      },
+      {
+        "key": "min_recharge_amount",
+        "value": "10.00",
+        "description": "最小充值金额"
+      },
+      {
+        "key": "max_recharge_amount",
+        "value": "10000.00",
+        "description": "最大充值金额"
+      },
+      {
+        "key": "withdraw_min_amount",
+        "value": "50.00",
+        "description": "最小提现金额"
+      },
+      {
+        "key": "withdraw_max_amount",
+        "value": "10000.00",
+        "description": "最大提现金额"
+      },
+      {
+        "key": "commission_enabled",
+        "value": "1",
+        "description": "是否开启佣金系统"
+      },
+      {
+        "key": "telegram_bot_username",
+        "value": "kendeji_bot",
+        "description": "Telegram机器人用户名"
+      },
+      {
+        "key": "telegram_channel_username",
+        "value": "kendeji_channel",
+        "description": "Telegram频道用户名"
+      }
+    ],
+    "plans": [
+      {
+        "name": "奶酪棒",
+        "description": "三网优化架构，全线路CN2 GIA + 9929 + CMIN2 。含超低倍率0.02倍节点。下载、追剧、AI、学业、办公，一个肯就够了",
+        "price": 35.0,
+        "cycle": "monthly",
+        "bandwidth": 107374182400,
+        "speed_limit": 2000000000,
+        "device_limit": -1,
+        "features": "[\"多入口线路负载 GOMAMI DMIT等入口 AKARI等出口\", \"REALITY 协议 和 ANYTLS 协议自由切换\", \"支持购买流量重置包\", \"全流媒体解锁和全AI解锁\", \"全1倍率节点\", \"附带家宽节点\"]",
+        "sort": 1,
+        "status": "active"
+      },
+      {
+        "name": "两根奶酪棒",
+        "description": "三网优化架构，全线路CN2 GIA + 9929 + CMIN2 。含超低倍率0.02倍节点。下载、追剧、AI、学业、办公，一个肯就够了",
+        "price": 70.0,
+        "cycle": "monthly",
+        "bandwidth": 214748364800,
+        "speed_limit": 2000000000,
+        "device_limit": -1,
+        "features": "[\"多入口线路负载 GOMAMI DMIT等入口 AKARI等出口\", \"REALITY 协议 和 ANYTLS 协议自由切换\", \"支持购买流量重置包\", \"全流媒体解锁和全AI解锁\", \"全1倍率节点\", \"附带家宽节点\"]",
+        "sort": 2,
+        "status": "active"
+      }
+    ]
+  }
+}

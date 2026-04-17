@@ -1,0 +1,21 @@
+{
+  "accountSettings": {
+    "thirdPartyAccounts": "第三方账号",
+    "bound": "已绑定",
+    "bind": "绑定",
+    "unbind": "解绑",
+    "changePassword": "修改密码",
+    "oldPassword": "旧密码",
+    "newPassword": "新密码",
+    "confirmPassword": "确认密码",
+    "save": "保存",
+    "passwordChanged": "密码修改成功"
+  },
+  "notificationSettings": {
+    "title": "通知设置",
+    "balanceChange": "余额变动通知",
+    "loginNotification": "登录通知",
+    "subscribeNotification": "订阅通知",
+    "financeNotification": "财务通知"
+  }
+}

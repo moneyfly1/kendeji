@@ -1,0 +1,21 @@
+{
+  "accountSettings": {
+    "thirdPartyAccounts": "Third-party Accounts",
+    "bound": "Bound",
+    "bind": "Bind",
+    "unbind": "Unbind",
+    "changePassword": "Change Password",
+    "oldPassword": "Old Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "save": "Save",
+    "passwordChanged": "Password changed successfully"
+  },
+  "notificationSettings": {
+    "title": "Notification Settings",
+    "balanceChange": "Balance Change Notification",
+    "loginNotification": "Login Notification",
+    "subscribeNotification": "Subscribe Notification",
+    "financeNotification": "Finance Notification"
+  }
+}

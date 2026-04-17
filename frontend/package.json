@@ -1,0 +1,32 @@
+{
+  "name": "kendeji-frontend",
+  "version": "1.0.0",
+  "description": "肯の机前端项目",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4",
+    "axios": "^1.5.0",
+    "pinia": "^2.1.6",
+    "vue-i18n": "^9.5.0",
+    "marked": "^9.1.0",
+    "qrcode.vue": "^3.4.1",
+    "@lottiefiles/lottie-player": "^2.0.3",
+    "vue3-lottie": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9",
+    "autoprefixer": "^10.4.15",
+    "postcss": "^8.4.29",
+    "tailwindcss": "^3.3.3"
+  },
+  "keywords": ["vue", "vpn", "airport"],
+  "author": "Tony",
+  "license": "MIT"
+}

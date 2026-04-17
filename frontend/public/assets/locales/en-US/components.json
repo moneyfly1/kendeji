@@ -1,0 +1,41 @@
+{
+  "empty": {
+    "tips": {
+      "0": "Nothing here yet. Go explore!",
+      "1": "It's quiet here... too quiet.",
+      "2": "Empty as a new canvas.",
+      "3": "No data to display right now.",
+      "4": "Nothing to see here, move along~",
+      "5": "Looks like there's nothing here.",
+      "6": "All clear! Nothing pending.",
+      "7": "No records found.",
+      "8": "Start by creating something new!",
+      "9": "The void stares back at you."
+    }
+  },
+  "error": {
+    "unknown": "An unknown error occurred"
+  },
+  "loginRegister": "Login / Register",
+  "footer": {
+    "copyright": "© 2024 肯の机. All rights reserved.",
+    "tos": "Terms of Service",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "personal": "Personal",
+    "profile": "User Detail",
+    "server": "Server Management",
+    "subscribe": "Subscribe",
+    "finance": "Commerce",
+    "order": "Order Management",
+    "wallet": "Balance",
+    "affiliate": "Commission",
+    "help": "Users & Support",
+    "document": "Document Management",
+    "announcement": "Announcement Management",
+    "ticket": "Ticket Management",
+    "logout": "Logout"
+  }
+}

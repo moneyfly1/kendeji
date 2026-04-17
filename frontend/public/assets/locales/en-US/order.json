@@ -1,0 +1,12 @@
+{
+  "orderNumber": "Order Number",
+  "plan": "Plan",
+  "amount": "Amount",
+  "status": "Status",
+  "createdAt": "Created At",
+  "confirmOrder": "Confirm Order",
+  "pending": "Pending",
+  "paid": "Paid",
+  "completed": "Completed",
+  "cancelled": "Cancelled"
+}

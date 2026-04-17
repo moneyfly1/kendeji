@@ -1,0 +1,11 @@
+{
+  "dashboard": "Dashboard",
+  "profile": "User Detail",
+  "subscribe": "Subscribe",
+  "order": "Order Management",
+  "wallet": "Balance",
+  "affiliate": "Commission",
+  "document": "Document Management",
+  "announcement": "Announcement Management",
+  "ticket": "Ticket Management"
+}

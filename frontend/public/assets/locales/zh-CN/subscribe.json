@@ -1,0 +1,31 @@
+{
+  "showcase": {
+    "title": "选择你的高速通道",
+    "subtitle": "一切为你。",
+    "metricPlans": "套餐",
+    "metricStart": "起步价",
+    "highlights": "亮点",
+    "instantAccess": "立即开通"
+  },
+  "detail": {
+    "productDetail": "产品详情",
+    "availableTraffic": "可用流量",
+    "connectionSpeed": "连接速度",
+    "connectedDevices": "连接设备"
+  },
+  "billing": {
+    "billingTitle": "账单",
+    "duration": "时长",
+    "originalPrice": "原价",
+    "fee": "费用",
+    "total": "合计"
+  },
+  "purchaseDuration": "购买时长",
+  "buyNow": "立即购买",
+  "buySubscription": "购买订阅",
+  "coupon": "优惠券",
+  "enterCoupon": "输入优惠码",
+  "enterAmount": "输入金额",
+  "recharge": "充值",
+  "rechargeNow": "立即充值"
+}

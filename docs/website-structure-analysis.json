@@ -1,0 +1,139 @@
+{
+  "基本信息": {
+    "网站名称": "肯の机",
+    "标语": "肯の机，不将就",
+    "类型": "机场面板 (VPN服务)",
+    "目标用户": "需要VPN服务的用户"
+  },
+  "技术栈": {
+    "前端框架": "React (基于JS分析)",
+    "UI组件库": "自定义CSS + TailwindCSS (基于CSS类名分析)",
+    "路由方式": "Hash Router (基于URL /#/ 前缀)",
+    "打包工具": "Vite (基于JS文件名格式)",
+    "CSS框架": "TailwindCSS (基于类名如 container, grid, flex, gap-*, p-*, m-*)",
+    "图标库": "Lucide Icons + 自定义SVG"
+  },
+  "页面结构": {
+    "Header": {
+      "Logo": "肯の机",
+      "导航": [
+        "首页",
+        "Pricing",
+        "登录/注册"
+      ],
+      "功能按钮": [
+        "语言切换",
+        "主题切换"
+      ]
+    },
+    "Main": {
+      "Hero Section": {
+        "标题": "Welcome to 肯の机",
+        "标语": "肯の机，不将就",
+        "特色标签": [
+          "Fast Access",
+          "Minimal Interface",
+          "Fluid Motion"
+        ],
+        "行动按钮": [
+          "Get Started",
+          "Choose Your Package"
+        ]
+      },
+      "Features Section": {
+        "特色1": "Users - Trusted by users worldwide",
+        "特色2": "Servers - High-performance servers globally",
+        "特色3": "Locations - Available in multiple regions"
+      },
+      "Pricing Section": {
+        "标题": "Choose Your Package",
+        "套餐列表": [
+          {
+            "名称": "奶酪棒",
+            "价格": "￥35.00/月",
+            "流量": "100.00 GB",
+            "速度": "2.00 Gbps",
+            "设备数": "unlimited",
+            "特色": [
+              "三网优化架构，全线路CN2 GIA + 9929 + CMIN2",
+              "含超低倍率0.02倍节点",
+              "多入口线路负载 GOMAMI DMIT等入口 AKARI等出口",
+              "REALITY 协议 和 ANYTLS 协议自由切换",
+              "支持购买流量重置包",
+              "全流媒体解锁和全AI解锁",
+              "全1倍率节点",
+              "附带家宽节点"
+            ]
+          },
+          {
+            "名称": "两根奶酪棒",
+            "价格": "￥70.00/月",
+            "流量": "200.00 GB",
+            "速度": "2.00 Gbps",
+            "设备数": "unlimited"
+          },
+          {
+            "名称": "三根奶酪棒",
+            "价格": "￥105.00/月",
+            "流量": "300.00 GB",
+            "速度": "2.00 Gbps",
+            "设备数": "unlimited"
+          },
+          {
+            "名称": "全家桶",
+            "价格": "￥150.00/月",
+            "流量": "500.00 GB",
+            "速度": "2.00 Gbps",
+            "设备数": "unlimited"
+          },
+          {
+            "名称": "畅选桶",
+            "价格": "￥300.00/月",
+            "流量": "1.00 TB",
+            "速度": "unlimited",
+            "设备数": "unlimited"
+          }
+        ]
+      },
+      "Network Section": {
+        "标题": "Global Connection, Easy and Worry-free",
+        "特色": [
+          "Smart Routing - High-availability routing tuned for smoother global delivery",
+          "Regional Coverage - Multi-region access with a cleaner, more focused experience",
+          "Smooth Experience - Designed to stay intuitive while handling a broader footprint"
+        ]
+      }
+    },
+    "Footer": {
+      "版权": "© All rights reserved",
+      "链接": [
+        "Terms of Service",
+        "Privacy Policy"
+      ]
+    }
+  },
+  "路由系统": {
+    "首页": "/#/",
+    "定价页面": "/#/purchasing",
+    "登录注册": "/#/auth",
+    "服务条款": "/#/tos",
+    "隐私政策": "/#/privacy-policy",
+    "套餐详情": "/#/purchasing?id={id}"
+  },
+  "设计风格": {
+    "主题色": "玫瑰色系 (rose-*, primary)",
+    "设计语言": "现代化、圆角、渐变、毛玻璃效果",
+    "动画效果": "悬停动画、浮动动画、渐入动画",
+    "响应式": "支持移动端 (sm:, md:, lg: 断点)"
+  },
+  "API端点": {
+    "前缀": "/v1/",
+    "登录": "/v1/auth/login",
+    "用户信息": "/v1/user/info",
+    "订阅信息": "/v1/user/subscribe",
+    "服务器列表": "/v1/user/server",
+    "流量使用": "/v1/user/traffic",
+    "购买套餐": "/v1/user/buy",
+    "支付回调": "/v1/user/pay/callback"
+  }
+}

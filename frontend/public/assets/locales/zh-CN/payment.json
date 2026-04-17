@@ -1,0 +1,11 @@
+{
+  "payNow": "立即支付",
+  "paymentFailed": "支付失败",
+  "paymentFailedDesc": "支付处理失败，请重试。",
+  "paymentMethod": "支付方式",
+  "paymentSuccess": "支付成功",
+  "paymentSuccessDesc": "您的订单已确认。",
+  "processing": "处理中...",
+  "retry": "重试",
+  "waitingForPayment": "等待支付"
+}

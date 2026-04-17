@@ -1,0 +1,14 @@
+{
+  "title": "Ticket Management",
+  "createTicket": "Create Ticket",
+  "description": "Description",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "status": {
+    "0": "Status",
+    "1": "Pending Reply",
+    "2": "Pending Follow-up",
+    "3": "Resolved",
+    "4": "Closed"
+  }
+}

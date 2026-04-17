@@ -1,0 +1,11 @@
+{
+  "payNow": "Pay Now",
+  "paymentFailed": "Payment Failed",
+  "paymentFailedDesc": "Your payment could not be processed. Please try again.",
+  "paymentMethod": "Payment Method",
+  "paymentSuccess": "Payment Successful",
+  "paymentSuccessDesc": "Your order has been confirmed.",
+  "processing": "Processing...",
+  "retry": "Retry",
+  "waitingForPayment": "Waiting for Payment"
+}

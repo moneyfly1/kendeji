@@ -1,0 +1,31 @@
+{
+  "showcase": {
+    "title": "Pick your next high-speed lane",
+    "subtitle": "all for you.",
+    "metricPlans": "Plans",
+    "metricStart": "Starting at",
+    "highlights": "Highlights",
+    "instantAccess": "Instant Access"
+  },
+  "detail": {
+    "productDetail": "Product Detail",
+    "availableTraffic": "Available Traffic",
+    "connectionSpeed": "Connection Speed",
+    "connectedDevices": "Connected Devices"
+  },
+  "billing": {
+    "billingTitle": "Billing",
+    "duration": "Duration",
+    "originalPrice": "Original Price",
+    "fee": "Fee",
+    "total": "Total"
+  },
+  "purchaseDuration": "Purchase Duration",
+  "buyNow": "Buy Now",
+  "buySubscription": "Buy Subscription",
+  "coupon": "Coupon",
+  "enterCoupon": "Enter coupon code",
+  "enterAmount": "Enter amount",
+  "recharge": "Recharge",
+  "rechargeNow": "Recharge Now"
+}

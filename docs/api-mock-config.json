@@ -1,0 +1,271 @@
+{
+  "server": {
+    "port": 3001,
+    "base_url": "/v1",
+    "cors": true
+  },
+  "endpoints": {
+    "auth": {
+      "login": {
+        "method": "POST",
+        "endpoint": "/v1/auth/login",
+        "description": "用户登录",
+        "request": {
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": {
+            "id": "integer",
+            "email": "string",
+            "name": "string",
+            "avatar": "string",
+            "is_admin": "boolean"
+          }
+        }
+      },
+      "register": {
+        "method": "POST",
+        "endpoint": "/v1/auth/register",
+        "description": "用户注册"
+      },
+      "logout": {
+        "method": "POST",
+        "endpoint": "/v1/auth/logout",
+        "description": "用户登出"
+      }
+    },
+    "user": {
+      "info": {
+        "method": "GET",
+        "endpoint": "/v1/user/info",
+        "description": "获取用户信息",
+        "response": {
+          "id": "integer",
+          "email": "string",
+          "name": "string",
+          "avatar": "string",
+          "balance": "float",
+          "commission_rate": "float",
+          "commission_balance": "float",
+          "telegram_id": "string",
+          "invite_code": "string",
+          "is_admin": "boolean",
+          "created_at": "timestamp"
+        }
+      },
+      "subscribe": {
+        "method": "GET",
+        "endpoint": "/v1/user/subscribe",
+        "description": "获取订阅信息",
+        "response": {
+          "plan_id": "integer",
+          "plan_name": "string",
+          "total_bandwidth": "integer",
+          "used_bandwidth": "integer",
+          "expired_at": "timestamp",
+          "reset_day": "integer",
+          "status": "string"
+        }
+      },
+      "server": {
+        "method": "GET",
+        "endpoint": "/v1/user/server",
+        "description": "获取服务器列表",
+        "response": {
+          "servers": [
+            {
+              "id": "integer",
+              "name": "string",
+              "host": "string",
+              "port": "integer",
+              "method": "string",
+              "protocol": "string",
+              "obfs": "string",
+              "obfs_param": "string",
+              "rate": "float",
+              "group": "string",
+              "country": "string",
+              "city": "string",
+              "status": "string"
+            }
+          ]
+        }
+      },
+      "traffic": {
+        "method": "GET",
+        "endpoint": "/v1/user/traffic",
+        "description": "获取流量使用情况",
+        "response": {
+          "today_used": "integer",
+          "today_total": "integer",
+          "month_used": "integer",
+          "month_total": "integer",
+          "last_used": "integer",
+          "last_total": "integer"
+        }
+      },
+      "buy": {
+        "method": "POST",
+        "endpoint": "/v1/user/buy",
+        "description": "购买套餐",
+        "request": {
+          "plan_id": "integer",
+          "coupon_code": "string"
+        },
+        "response": {
+          "order_id": "string",
+          "price": "float",
+          "pay_url": "string"
+        }
+      }
+    },
+    "plan": {
+      "list": {
+        "method": "GET",
+        "endpoint": "/v1/plan/list",
+        "description": "获取套餐列表",
+        "response": {
+          "plans": [
+            {
+              "id": "integer",
+              "name": "string",
+              "description": "string",
+              "price": "float",
+              "cycle": "string",
+              "bandwidth": "integer",
+              "speed_limit": "integer",
+              "device_limit": "integer",
+              "features": [
+                "string"
+              ],
+              "sort": "integer",
+              "status": "string"
+            }
+          ]
+        }
+      }
+    },
+    "payment": {
+      "callback": {
+        "method": "POST",
+        "endpoint": "/v1/payment/callback",
+        "description": "支付回调接口"
+      }
+    },
+    "system": {
+      "config": {
+        "method": "GET",
+        "endpoint": "/v1/system/config",
+        "description": "获取系统配置",
+        "response": {
+          "site_name": "string",
+          "site_url": "string",
+          "site_logo": "string",
+          "site_description": "string",
+          "currency": "string",
+          "currency_symbol": "string",
+          "min_recharge_amount": "float",
+          "max_recharge_amount": "float",
+          "withdraw_min_amount": "float",
+          "withdraw_max_amount": "float",
+          "commission_enabled": "boolean",
+          "telegram_bot_username": "string",
+          "telegram_channel_username": "string"
+        }
+      }
+    }
+  },
+  "mock_data": {
+    "users": [
+      {
+        "id": 1,
+        "email": "test@example.com",
+        "name": "测试用户",
+        "avatar": "https://example.com/avatar.jpg",
+        "balance": 100.0,
+        "commission_rate": 0.1,
+        "commission_balance": 50.0,
+        "telegram_id": "123456789",
+        "invite_code": "TEST123",
+        "is_admin": false,
+        "created_at": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "plans": [
+      {
+        "id": 21,
+        "name": "奶酪棒",
+        "description": "三网优化架构，全线路CN2 GIA + 9929 + CMIN2 。含超低倍率0.02倍节点。下载、追剧、AI、学业、办公，一个肯就够了",
+        "price": 35.0,
+        "cycle": "monthly",
+        "bandwidth": 107374182400,
+        "speed_limit": 2000000000,
+        "device_limit": -1,
+        "features": [
+          "多入口线路负载 GOMAMI DMIT等入口 AKARI等出口",
+          "REALITY 协议 和 ANYTLS 协议自由切换",
+          "支持购买流量重置包",
+          "全流媒体解锁和全AI解锁",
+          "全1倍率节点",
+          "附带家宽节点"
+        ],
+        "sort": 1,
+        "status": "active"
+      },
+      {
+        "id": 22,
+        "name": "两根奶酪棒",
+        "description": "三网优化架构，全线路CN2 GIA + 9929 + CMIN2 。含超低倍率0.02倍节点。下载、追剧、AI、学业、办公，一个肯就够了",
+        "price": 70.0,
+        "cycle": "monthly",
+        "bandwidth": 214748364800,
+        "speed_limit": 2000000000,
+        "device_limit": -1,
+        "features": [
+          "多入口线路负载 GOMAMI DMIT等入口 AKARI等出口",
+          "REALITY 协议 和 ANYTLS 协议自由切换",
+          "支持购买流量重置包",
+          "全流媒体解锁和全AI解锁",
+          "全1倍率节点",
+          "附带家宽节点"
+        ],
+        "sort": 2,
+        "status": "active"
+      }
+    ],
+    "servers": [
+      {
+        "id": 1,
+        "name": "日本东京节点",
+        "host": "jp1.kendeji.io",
+        "port": 443,
+        "method": "chacha20-ietf-poly1305",
+        "protocol": "vless",
+        "obfs": "tls",
+        "obfs_param": "",
+        "rate": 1.0,
+        "group": "日本",
+        "country": "JP",
+        "city": "Tokyo",
+        "status": "online"
+      },
+      {
+        "id": 2,
+        "name": "美国洛杉矶节点",
+        "host": "us1.kendeji.io",
+        "port": 443,
+        "method": "chacha20-ietf-poly1305",
+        "protocol": "vless",
+        "obfs": "tls",
+        "obfs_param": "",
+        "rate": 1.0,
+        "group": "美国",
+        "country": "US",
+        "city": "Los Angeles",
+        "status": "online"
+      }
+    ]
+  }
+}
